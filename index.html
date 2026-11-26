@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Ejercicio 56 - Contador de Caracteres</title>
+    <style>
+        body { font-family: sans-serif; padding: 24px; }
+        textarea { width: 340px; height: 110px; padding: 10px; }
+        #restantes { font-weight: bold; color: #111827; }
+    </style>
+</head>
+<body>
+    <h1>Contador de Caracteres</h1>
+    <textarea id="textoArea" placeholder="Escribe un mensaje..."></textarea>
+    <p>Caracteres restantes: <span id="restantes">100</span></p>
+
+    <script>
+        const LIMITE = 100;
+        const textoArea = document.getElementById("textoArea");
+        const restantesEl = document.getElementById("restantes");
+
+        textoArea.addEventListener("input", () => {
+            const restantes = LIMITE - textoArea.value.length;
+            restantesEl.textContent = restantes;
+            restantesEl.style.color = restantes < 0 ? "red" : "#111827";
+        });
+    </script>
+</body>
+</html>
